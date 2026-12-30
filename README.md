@@ -4,7 +4,9 @@ A first-person horror game for the browser. The theatre closed in 1987. They nev
 
 ## Play
 
-Open `index.html` from a web server (GitHub Pages works; opening the file directly does not). There is nothing to build or install.
+**[Play it here](https://moezbenaissa2024-cmd.github.io/molotov/)**
+
+To run your own copy, open `index.html` from a web server (opening the file directly does not work). There is nothing to build or install.
 
 - **Play alone** starts in the lobby by yourself.
 - **Play with others** joins everyone who typed the same lobby code. Stand in the square for your group size to go in.
