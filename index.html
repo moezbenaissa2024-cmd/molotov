@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Molotov</title>
+<meta name="claude:search" content="Molotov, a first-person survival horror game set in an abandoned theatre at night, alone or online for up to 10 players. Players start in a haunted lobby with a free shop for shields, flares and traps, stand in a glowing square to form a group, then explore a dark photoreal 3D map with a flashlight, finish tasks and escape a monstrous hound. A combat mech can be woken, followed or driven. Multiplayer horror, haunted theatre, 3D, WebGL, VR.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script></head>
+<body><canvas id="c"></canvas>
+<div id="hud" hidden>
+  <div id="goal"><b></b><span></span></div>
+  <div id="stat"><label>Battery<i id="bat"></i></label><label>Breath<i id="sta"></i></label><label id="lC" hidden>Commander <b id="cHp"></b><i id="cBar"></i></label><label id="lH" hidden>Cannon heat<i id="hBar"></i></label><label id="lF" hidden>Hound<i id="fBar"></i></label></div>
+  <div id="dot"></div><div id="use"></div><i id="hold"></i>
+  <div id="touch"><div id="stick"><i></i></div><button id="bUse">Use</button><button id="bThrow">Throw</button><button id="bLight">Light</button><button id="bRun">Run</button><button id="bDuck">Duck</button></div>
+  <div id="bar"></div>
+  <button id="bMenu" aria-label="Pause">II</button>
+</div>
+<div id="visor"></div><div id="slats"></div><canvas id="gore" width="1024" height="576"></canvas><div id="title"><b>Molotov</b><span></span></div><div id="sub" aria-live="polite"></div><div class="bar t"></div><div class="bar b"></div><div id="fade"></div>
+<canvas id="map" width="700" height="675" hidden></canvas>
+<main id="menu"><h1>Molotov</h1><p id="tag">The theatre closed in 1987. They never found the dog.</p>
+  <div id="load"><i></i></div>
+  <div id="btns" hidden><button id="play">Play alone</button><button id="online">Play with others</button><button id="vr">Play in VR</button></div>
+  <div id="who" hidden><label>Your name<input id="oN" type="text" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Player"></label><label>Lobby code<input id="oC" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Empty for the open lobby"></label><span id="ip"></span></div><p id="msg"></p>
+  <div id="opts"><label>Brightness<input id="oB" type="range" min="0.6" max="2.2" step="0.05" value="1.1"></label><label>Look speed<input id="oS" type="range" min="0.3" max="2.5" step="0.05" value="1"></label><label>Volume<input id="oV" type="range" min="0" max="1" step="0.05" value="0.8"></label><label class="ck"><input id="oF" type="checkbox">Reduce flashing lights</label></div>
+  <p id="keys"></p><p id="warn">Best with headphones, in the dark. Flickering lights, blood and sudden attacks.</p><details id="cred"><summary>Credits</summary>The hound: <a href="https://opengameart.org/content/nightmare-hound" target="_blank" rel="noopener">Nightmare Hound</a> by piacenti, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC-BY 3.0</a>, with a new skeleton, skin and movement. The Commander: Centurion Heavy Assault Mech by <a href="https://sketchfab.com/Lagst" target="_blank" rel="noopener">Lagst</a>, Sketchfab Standard licence. The win scene: Cyber Djinn by <a href="https://sketchfab.com/dark_igorek" target="_blank" rel="noopener">dark_igorek</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a>, animated for this game. Props and surfaces: Poly Haven, CC0. Online play: PeerJS, MIT.</details>
+</main><script type="module" src="main.js"></script>
+<script type="module">// keep the name, code and settings when a new version reloads the page
+const h=window.claude?.hot,f=()=>["oN","oC","oB","oS","oV","oF"].map(i=>document.getElementById(i)),v=e=>e.type=="checkbox"?e.checked:e.value;h?.snapshot?.(()=>({v:f().map(v)}));h?.ready?.(d=>d?.v&&f().forEach((e,i)=>{if(d.v[i]===undefined||v(e)===d.v[i])return;if(e.type=="checkbox")e.click();else{e.value=d.v[i];e.dispatchEvent(new Event("input",{bubbles:true}))}}))</script></body></html>
